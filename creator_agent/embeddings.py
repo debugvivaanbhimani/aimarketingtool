@@ -63,6 +63,10 @@ def backend() -> str:
     return "ollama" if _ollama_ready() else "tfidf"
 
 
+# nomic-embed-text is trained with these task prefixes; other models simply ignore them.
+_DOC_PREFIX, _QUERY_PREFIX = "search_document: ", "search_query: "
+
+
 def _ollama_embed(texts: list[str]) -> np.ndarray:
     r = requests.post(f"{config.OLLAMA_URL}/api/embed", json={"model": config.EMBED_MODEL, "input": texts}, timeout=300)
     r.raise_for_status()
@@ -77,7 +81,7 @@ def _ollama_profiles(df: pd.DataFrame) -> np.ndarray:
     todo = [cid for cid in texts if cid not in cache or cache[cid][0] != hashes[cid]]
     for i in range(0, len(todo), 64):
         batch = todo[i:i + 64]
-        vecs = _ollama_embed([texts[c] for c in batch])
+        vecs = _ollama_embed([_DOC_PREFIX + texts[c] for c in batch])
         storage.save_embeddings(config.EMBED_MODEL, [(c, hashes[c], v) for c, v in zip(batch, vecs)])
         cache.update({c: (hashes[c], v) for c, v in zip(batch, vecs)})
     return np.vstack([cache[cid][1] for cid in df["creator_id"]])
@@ -96,7 +100,7 @@ def similarity(query: str, df: pd.DataFrame) -> np.ndarray:
         return np.full(len(df), 0.5)  # nothing to match on: everyone is equally neutral
     if backend() == "ollama":
         try:
-            return _cosine(_ollama_profiles(df), _ollama_embed([query])[0])
+            return _cosine(_ollama_profiles(df), _ollama_embed([_QUERY_PREFIX + query])[0])
         except requests.RequestException:
             pass  # Ollama went away mid-run: fall back to TF-IDF
     texts = [profile_text(r) for r in df.to_dict("records")]
