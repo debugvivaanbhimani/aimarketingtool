@@ -26,7 +26,7 @@ weights:
     audience: 0.25
 
 # Follower tiers. A creator belongs to the first tier whose max they are under.
-# PLACEHOLDER cut-offs: confirm these with the client.
+# Agreed cut-offs: nano <10k, micro 10k-100k, mid 100k-500k, macro 500k-1M, mega 1M+.
 tiers:
   nano: 10000
   micro: 100000

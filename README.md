@@ -319,7 +319,7 @@ All tuning lives in **`config/weights.yaml`**. No code changes are needed.
 weights:            # one set per goal; normalised automatically
   awareness:   {fit: 0.35, engagement: 0.15, value: 0.30, audience: 0.20}
   ...
-tiers:              # follower cut-offs: PLACEHOLDERS, confirm with the client
+tiers:              # follower cut-offs (a creator falls in the first tier they are under)
   nano: 10000       # under 10k
   micro: 100000     # 10k–100k
   mid: 500000       # 100k–500k
@@ -526,7 +526,6 @@ No agent frameworks such as LangChain: the pipeline is plain Python, so every st
 **Current limitations**
 
 - Demo data is synthetic. Rankings mean nothing until real data is loaded.
-- Follower-tier cut-offs are placeholders until the client confirms them.
 - Deliverables are interpreted **per creator** ("1 reel + 2 stories" = what each creator does).
 - Small local models sometimes misread a brief. Check **"How I read the brief"** in the app.
 - Only Instagram and YouTube are supported so far.
