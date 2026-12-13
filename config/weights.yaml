@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------
+# Scoring configuration: tune everything here, no code changes needed.
+# ---------------------------------------------------------------
+
+# Score weights per campaign goal. Each set should add up to 1.0
+# (the code normalises them anyway, so small mistakes are harmless).
+#   fit        = how well the creator's profile matches the brief (semantic similarity)
+#   engagement = engagement-rate percentile WITHIN the creator's follower tier
+#   value      = cost per expected engagement (cheaper = higher score)
+#   audience   = match on audience age / gender / city, if the brief and data have them
+weights:
+  awareness:
+    fit: 0.35
+    engagement: 0.15
+    value: 0.30
+    audience: 0.20
+  engagement:
+    fit: 0.30
+    engagement: 0.35
+    value: 0.15
+    audience: 0.20
+  conversions:
+    fit: 0.40
+    engagement: 0.20
+    value: 0.15
+    audience: 0.25
+
+# Follower tiers. A creator belongs to the first tier whose max they are under.
+# PLACEHOLDER cut-offs: confirm these with the client.
+tiers:
+  nano: 10000
+  micro: 100000
+  mid: 500000
+  macro: 1000000
+  mega: .inf
+
+# How many scored candidates go to the reranking step, and how many end up in the shortlist.
+rerank_pool_size: 30
+shortlist_min: 8
+shortlist_max: 10
+
+# Creators whose fit score (0-1, relative to this search) is below this are only
+# used to top up the shortlist when there aren't enough good fits.
+min_fit_for_shortlist: 0.3
+
+# If the hard filter leaves fewer than this many creators, the agent widens the
+# filters itself (and tells the user what it changed).
+min_results_before_widening: 15
+
+# The most of the total budget one creator's package may take (0.5 = 50%).
+# Stops one expensive creator from eating the whole budget.
+max_budget_share_per_creator: 0.5

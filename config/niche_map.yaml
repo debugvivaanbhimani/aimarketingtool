@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------
+# Niche labels: raw label (lower-case) -> standard label.
+# Used by scripts/clean_data.py. Any raw label NOT listed here is kept as-is
+# and reported, so you can decide where it belongs and add it.
+# ---------------------------------------------------------------
+mapping:
+  skincare: Skincare
+  skin care: Skincare
+  skin-care: Skincare
+  makeup: Makeup
+  make up: Makeup
+  make-up: Makeup
+  beauty: Beauty
+  fashion: Fashion
+  style: Fashion
+  fashion & style: Fashion
+  fitness: Fitness
+  gym: Fitness
+  health & fitness: Fitness
+  food: Food
+  foodie: Food
+  food & recipes: Food
+  travel: Travel
+  tech: Tech
+  technology: Tech
+  gadgets: Tech
+  finance: Finance
+  personal finance: Finance
+  gaming: Gaming
+  parenting: Parenting
+  mom blogger: Parenting
+  comedy: Comedy
+  lifestyle: Lifestyle
+  education: Education
+  edtech: Education
+
+# Words a brief might use -> standard niches they relate to.
+# This helps search when no AI model is running: "clean beauty for college
+# students" can still find creators tagged "Skincare".
+related_terms:
+  beauty: [Beauty, Skincare, Makeup]
+  clean beauty: [Skincare, Beauty]
+  cosmetics: [Makeup, Beauty]
+  serum: [Skincare]
+  sunscreen: [Skincare]
+  lipstick: [Makeup]
+  apparel: [Fashion]
+  clothing: [Fashion]
+  ethnic wear: [Fashion]
+  sneakers: [Fashion, Lifestyle]
+  workout: [Fitness]
+  protein: [Fitness, Food]
+  nutrition: [Fitness, Food]
+  wellness: [Fitness, Lifestyle]
+  yoga: [Fitness]
+  recipe: [Food]
+  snacks: [Food]
+  beverage: [Food, Lifestyle]
+  restaurant: [Food]
+  hotel: [Travel]
+  smartphone: [Tech]
+  laptop: [Tech]
+  headphones: [Tech]
+  fintech: [Finance]
+  investing: [Finance]
+  credit card: [Finance]
+  game: [Gaming]
+  esports: [Gaming]
+  baby: [Parenting]
+  kids: [Parenting]
+  home decor: [Lifestyle]
